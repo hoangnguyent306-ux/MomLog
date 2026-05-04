@@ -1,0 +1,214 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+if setfpscap then setfpscap(120) end
+for _, v in pairs(game:GetDescendants()) do
+    if v:IsA("BasePart") then v.CastShadow = false end
+end
+
+local Window = Rayfield:CreateWindow({
+   Name = "Reload v1.1 | By Nguyen",
+   LoadingTitle = "System Initializing...",
+   LoadingSubtitle = "by Nguyen",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "ReloadConfigs",
+      FileName = "MainConfig"
+   },
+   KeySystem = false 
+})
+
+local FastFireEnabled = false
+local function getWeapon()
+    local character = game.Players.LocalPlayer.Character
+    return character and character:FindFirstChildOfClass("Tool")
+end
+
+local MainTab = Window:CreateTab("Combat", 4483362458)
+
+MainTab:CreateToggle({
+   Name = "Extreme Rapid Fire",
+   CurrentValue = false,
+   Flag = "FireRateToggle",
+   Callback = function(Value)
+      FastFireEnabled = Value
+      task.spawn(function()
+          while FastFireEnabled do
+              local weapon = getWeapon()
+              if weapon then
+                  local config = weapon:FindFirstChild("Configuration") or weapon
+                  if config:FindFirstChild("FireRate") then
+                      config.FireRate.Value = 0.02 
+                  end
+              end
+              task.wait(0.01)
+          end
+      end)
+   end,
+})
+
+MainTab:CreateButton({
+   Name = "Open Hitbox Tool (ULid Hope)",
+   Callback = function()
+      local v0 = game:GetService("Players")
+      local v1 = game:GetService("RunService")
+      local v2 = v0.LocalPlayer
+      local v3 = game:GetService("TweenService")
+
+      local v4 = Instance.new("ScreenGui")
+      local v5 = Instance.new("Frame")
+      local v6 = Instance.new("UICorner")
+      local v7 = Instance.new("TextBox")
+      local v8 = Instance.new("UICorner")
+      local v9 = Instance.new("TextButton")
+      local v10 = Instance.new("UICorner")
+      local v11 = Instance.new("TextButton")
+      local v12 = Instance.new("UICorner")
+      local v_close = Instance.new("TextButton")
+      local v_close_corner = Instance.new("UICorner")
+
+      local v_stroke = Instance.new("UIStroke")
+      local v_title = Instance.new("TextLabel")
+
+      local v13 = false
+      v4.Parent = game.CoreGui
+      v4.Name = "NguyenHud_Fix"
+
+      v5.Parent = v4
+      v5.Size = UDim2.new(0, 160, 0, 110)
+      v5.Position = UDim2.new(0.5, -80, 0.5, -55)
+      v5.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+      v5.BackgroundTransparency = 0.2
+      v5.Active = true
+      v5.Draggable = true
+      v5.ClipsDescendants = true
+      v6.Parent = v5
+
+      v_stroke.Parent = v5
+      v_stroke.Color = Color3.fromRGB(0, 170, 255)
+      v_stroke.Thickness = 2
+      v_stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+      v_title.Parent = v5
+      v_title.Size = UDim2.new(0, 70, 0, 20)
+      v_title.Position = UDim2.new(0, 75, 0, 5) 
+      v_title.Text = "ULid Hope"
+      v_title.BackgroundTransparency = 1
+      v_title.TextColor3 = Color3.fromRGB(0, 255, 255)
+      v_title.TextSize = 11
+      v_title.Font = Enum.Font.GothamBold
+      v_title.TextXAlignment = Enum.TextXAlignment.Left
+      v_title.ZIndex = 5
+
+      v11.Parent = v5
+      v11.Size = UDim2.new(0, 30, 0, 20)
+      v11.Position = UDim2.new(0, 5, 0, 5)
+      v11.Text = "▲"
+      v11.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+      v11.TextColor3 = Color3.new(1, 1, 1)
+      v12.Parent = v11
+
+      v_close.Parent = v5
+      v_close.Size = UDim2.new(0, 30, 0, 20)
+      v_close.Position = UDim2.new(0, 40, 0, 5)
+      v_close.Text = "X"
+      v_close.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+      v_close.TextColor3 = Color3.new(1, 1, 1)
+      v_close_corner.Parent = v_close
+
+      v7.Parent = v5
+      v7.Size = UDim2.new(0, 140, 0, 25)
+      v7.Position = UDim2.new(0, 10, 0, 35)
+      v7.Text = "10"
+      v7.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+      v7.TextColor3 = Color3.new(1, 1, 1)
+      v8.Parent = v7
+
+      v9.Parent = v5
+      v9.Size = UDim2.new(0, 140, 0, 30)
+      v9.Position = UDim2.new(0, 10, 0, 70)
+      v9.Text = "Enable Hitbox"
+      v9.BackgroundColor3 = Color3.fromRGB(0, 100, 0)
+      v9.TextColor3 = Color3.new(1, 1, 1)
+      v10.Parent = v9
+
+      _G.HeadSize = 10
+      _G.Disabled = true
+      local v52 = {}
+
+      local function v53()
+          v52 = {}
+          for _, v in ipairs(v0:GetPlayers()) do
+              if v ~= v2 and v.Character and v.Character:FindFirstChild("HumanoidRootPart") then
+                  table.insert(v52, v)
+              end
+          end
+      end
+
+      v7.FocusLost:Connect(function()
+          _G.HeadSize = tonumber(v7.Text) or 10
+      end)
+
+      v9.MouseButton1Click:Connect(function()
+          _G.Disabled = not _G.Disabled
+          v9.Text = _G.Disabled and "Enable Hitbox" or "Disable Hitbox"
+          v9.BackgroundColor3 = _G.Disabled and Color3.fromRGB(0, 100, 0) or Color3.fromRGB(150, 0, 0)
+      end)
+
+      v11.MouseButton1Click:Connect(function()
+          v13 = not v13
+          local targetSize = v13 and UDim2.new(0, 160, 0, 30) or UDim2.new(0, 160, 0, 110)
+          v3:Create(v5, TweenInfo.new(0.3), {Size = targetSize}):Play()
+          v11.Text = v13 and "▼" or "▲"
+      end)
+
+      v_close.MouseButton1Click:Connect(function()
+          _G.Disabled = true
+          v4:Destroy()
+      end)
+
+      v1.RenderStepped:Connect(function()
+          if not _G.Disabled then
+              for _, p in ipairs(v52) do
+                  if p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                      local hrp = p.Character.HumanoidRootPart
+                      hrp.Size = Vector3.new(_G.HeadSize, _G.HeadSize, _G.HeadSize)
+                      hrp.Transparency = 0.7
+                      hrp.BrickColor = BrickColor.new("Really blue")
+                      hrp.Material = Enum.Material.Neon
+                      hrp.CanCollide = false
+                  end
+              end
+          end
+      end)
+
+      task.spawn(function()
+          while true do
+              v53()
+              task.wait(1)
+          end
+      end)
+   end,
+})
+
+local ServerTab = Window:CreateTab("Server", 4483362458)
+ServerTab:CreateLabel("Current JobId: " .. game.JobId)
+local function getServerTime()
+    local t = workspace.DistributedGameTime
+    return string.format("%dh %dm %ds", t/3600, (t/60)%60, t%60)
+end
+ServerTab:CreateButton({
+   Name = "Copy Server JobId",
+   Callback = function()
+      setclipboard(game.JobId)
+      Rayfield:Notify({Title = "Clipboard", Content = "JobId copied!", Duration = 3})
+   end,
+})
+ServerTab:CreateInput({
+   Name = "Join Server by ID",
+   PlaceholderText = "Paste JobId here...",
+   Callback = function(Text)
+      game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, Text, game.Players.LocalPlayer)
+   end,
+})
+
+Rayfield:Notify({Title = "Success", Content = "Script Loaded!", Duration = 5})
